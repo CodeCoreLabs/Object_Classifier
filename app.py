@@ -62,4 +62,4 @@ def predict():
 
 if __name__ == '__main__':
     # Run on 0.0.0.0:5000 to be accessible in cloud environments
-    app.run(host='0.0.0.0', port=5000)
+    app.run(host='0.0.0.0', port=5000, ssl_context='adhoc')

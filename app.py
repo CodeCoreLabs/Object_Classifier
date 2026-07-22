@@ -51,8 +51,16 @@ def predict():
         predictions = model.predict(img_array)
         top3_preds = decode_predictions(predictions, top=3)[0]
         
-        # Format results
-        results = [{'class': pred[1], 'confidence': float(pred[2])} for pred in top3_preds]
+        # Format results with a 20% confidence threshold
+        CONFIDENCE_THRESHOLD = 0.20
+        results = [
+            {'class': pred[1], 'confidence': float(pred[2])} 
+            for pred in top3_preds if float(pred[2]) > CONFIDENCE_THRESHOLD
+        ]
+        
+        # If no prediction meets the threshold, return a placeholder
+        if not results:
+            results = [{'class': 'No clear object detected', 'confidence': 0.0}]
         
         return jsonify({'predictions': results})
     

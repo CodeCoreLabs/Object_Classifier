@@ -3,7 +3,7 @@ import numpy as np
 from flask import Flask, render_template, request, jsonify
 import cv2
 import tensorflow as tf
-from tensorflow.keras.applications.mobilenet_v2 import MobileNetV2, preprocess_input, decode_predictions
+from tensorflow.keras.applications.mobilenet_v2 import MobileNetV2, preprocess_input, decode_predictions  # type: ignore
 
 app = Flask(__name__)
 
